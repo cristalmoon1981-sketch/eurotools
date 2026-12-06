@@ -14,6 +14,8 @@
 
     <!-- مكتبة Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -882,7 +884,27 @@
             }
         ];
 
-        let products = JSON.parse(localStorage.getItem('eurotools_v4_products')) || defaultProducts;
+       // ===== ربط الانترنت - EUROTOOLS =====
+var firebaseConfig = {
+  apiKey: "حط هون الـ apiKey تبعك",
+  authDomain: "حط هون الـ authDomain",
+  databaseURL: "حط هون الـ databaseURL",
+  projectId: "حط هون الـ projectId",
+  appId: "حط هون الـ appId"
+};
+firebase.initializeApp(firebaseConfig);
+var dbRef = firebase.database().ref('eurotools_products');
+let products = [...defaultProducts];
+dbRef.on('value', snap => {
+  let val = snap.val();
+  if(val){
+    products = Object.keys(val).map(k => ({...val[k], _fbId: k}));
+  } else {
+    products = [...defaultProducts];
+  }
+  updateCategoryCounts();
+  renderProducts();
+});
         let cart = JSON.parse(localStorage.getItem('eurotools_v4_cart')) || [];
         let activeCategory = 'all';
         let searchQuery = '';
@@ -1198,9 +1220,8 @@
                 svgType: svgMap[category] || 'drill'
             };
 
-            products.unshift(newProduct);
-            localStorage.setItem('eurotools_v4_products', JSON.stringify(products));
-
+            dbRef.push(newProduct);
+            
             closeAddModal();
             e.target.reset();
             uploadedImageBase64 = '';
@@ -1210,8 +1231,8 @@
 
         function deleteProduct(id) {
             if (!isAdminMode) return;
-            products = products.filter(p => p.id !== id);
-            localStorage.setItem('eurotools_v4_products', JSON.stringify(products));
+            let target = products.find(p => p.id == id);
+if(target && target._fbId){ dbRef.child(target._fbId).remove(); } else { products = products.filter(p => p.id !== id); }
             renderProducts();
             showToast('تم حذف الصنف');
         }
