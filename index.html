@@ -1,0 +1,1420 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EUROTOOLS | يورو تولز — المعرض الأوروبي للعدة الصناعية والأدوات المنزلية والخردوات</title>
+    <meta name="description" content="يورو تولز (EUROTOOLS) المعرض الأوروبي المتخصص بالعدة الصناعية، الأدوات المنزلية، الخردوات، ومضخات المياه من نخبة الصناعات الأوروبية. للتواصل والطلب: 70640190">
+
+    <!-- خطوط عربية وإنجليزية احترافية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        en: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0D1B2A',
+                            light: '#16293E',
+                            dark: '#08111B',
+                        },
+                        steelBlue: {
+                            DEFAULT: '#3B71CA',
+                            light: '#4A89DC',
+                            dark: '#2B5B9E',
+                            soft: '#8AB4F8',
+                        },
+                        surface: {
+                            DEFAULT: '#FFFFFF',
+                            muted: '#F4F6F9',
+                            card: '#F8FAFC',
+                        },
+                        borderSoft: '#E2E8F0',
+                        ink: {
+                            DEFAULT: '#0F172A',
+                            muted: '#64748B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* خلفية صورة 3D واقعية لعدة ومعدات صناعية بنسبة ظهور ~28% مع تفتيح ناعم لوضوح القراءة */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image:
+                linear-gradient(rgba(248, 250, 252, 0.72), rgba(248, 250, 252, 0.74)),
+                var(--custom-bg-url, url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1920&q=85'));
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            pointer-events: none;
+        }
+
+        /* إخفاء كافة أزرار وأدوات الإدارة تماماً عن الزوار العاديين */
+        .admin-only {
+            display: none !important;
+        }
+        body.is-admin .admin-only {
+            display: inline-flex !important;
+        }
+        body.is-admin .admin-only-flex {
+            display: flex !important;
+        }
+
+        /* شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F6F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3B71CA;
+        }
+
+        /* تصميم مجلدات الأقسام الكبيرة (Folder Cards) */
+        .folder-card {
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid #E2E8F0;
+            box-shadow: 0 8px 22px -6px rgba(13, 27, 42, 0.08);
+            transition: all 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .folder-card:hover {
+            background-color: #FFFFFF;
+            border-color: #3B71CA;
+            transform: translateY(-6px);
+            box-shadow: 0 22px 38px -12px rgba(13, 27, 42, 0.18);
+        }
+        .folder-card.active-folder {
+            border-color: #3B71CA;
+            box-shadow: 0 0 0 3px rgba(59, 113, 202, 0.22), 0 18px 32px -10px rgba(13, 27, 42, 0.16);
+        }
+
+        /* بطاقات المنتجات الواسعة */
+        .product-card {
+            background-color: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(6px);
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 16px -4px rgba(13, 27, 42, 0.06);
+            transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .product-card:hover {
+            background-color: #FFFFFF;
+            border-color: #3B71CA;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 34px -12px rgba(13, 27, 42, 0.16);
+        }
+
+        .glass-pill {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            box-shadow: 0 4px 14px rgba(13, 27, 42, 0.04);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-ink selection:bg-steelBlue selection:text-white">
+
+    <!-- =====================================================================
+         شريط الإدارة العلوي (مخفي تماماً عن الزوار - يظهر فقط بعد 10 نقرات على الشعار)
+    ====================================================================== -->
+    <div class="admin-only-flex hidden w-full bg-steelBlue-dark text-white text-xs py-2.5 px-4 items-center justify-between border-b border-white/15 z-50">
+        <div class="max-w-[1520px] mx-auto w-full flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 font-extrabold">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>لوحة إدارة يورو تولز مفعّلة (مرئية لك وحدك)</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="openAddModal()" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold transition-all shadow">
+                    + إضافة منتج وصورة
+                </button>
+                <button onclick="openBgModal()" class="px-3.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 font-extrabold transition-all">
+                    تغيير خلفية 3D
+                </button>
+                <button onclick="exportProductsJSON()" class="px-3.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 font-extrabold transition-all">
+                    نسخ كود المنتجات (GitHub)
+                </button>
+                <button onclick="exitAdminMode()" class="px-3.5 py-1.5 rounded-lg bg-red-500/85 hover:bg-red-600 font-extrabold transition-all">
+                    خروج من الإدارة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         1. الهيدر العلوي العريض (Sticky Header)
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 bg-navy text-white border-b border-white/10 shadow-lg">
+        <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex items-center justify-between h-20 gap-4">
+
+                <!-- الشعار: 10 ضغطات متتالية سريعة خلال 3 ثوانٍ تفعّل وضع الإدارة -->
+                <div onclick="handleLogoSecretTap()" class="flex items-center gap-3.5 cursor-pointer group select-none shrink-0">
+                    <div class="w-11 h-11 rounded-xl bg-steelBlue/25 border border-steelBlue-light/40 flex items-center justify-center text-steelBlue-light group-hover:bg-steelBlue group-hover:text-white transition-all shadow-inner">
+                        <svg class="w-6 h-6 transition-transform duration-500 group-hover:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <div class="font-en font-black text-xl sm:text-2xl tracking-tight text-white">
+                            EURO<span class="text-steelBlue-light">TOOLS</span>
+                        </div>
+                        <div class="text-xs font-bold text-steelBlue-soft">يورو تولز • المعرض الأوروبي</div>
+                    </div>
+                </div>
+
+                <!-- روابط التنقل -->
+                <nav class="hidden xl:flex items-center gap-1.5 text-sm font-bold">
+                    <a href="#top" onclick="selectCategory('all', false)" class="px-4 py-2 rounded-xl text-white bg-white/10 hover:bg-white/15 transition-all">الرئيسية</a>
+                    <a href="#categories-section" class="px-4 py-2 rounded-xl text-gray-300 hover:text-white hover:bg-white/10 transition-all">الأقسام</a>
+                    <a href="#products-section" onclick="selectCategory('all', false)" class="px-4 py-2 rounded-xl text-gray-300 hover:text-white hover:bg-white/10 transition-all">المنتجات</a>
+                    <a href="#footer-contact" class="px-4 py-2 rounded-xl text-gray-300 hover:text-white hover:bg-white/10 transition-all">تواصل معنا</a>
+                </nav>
+
+                <!-- شريط البحث المدمج -->
+                <div class="hidden md:flex items-center flex-grow max-w-md mx-2">
+                    <div class="relative w-full">
+                        <input type="text" id="header-search-input" oninput="handleSearchInput(this.value)" placeholder="ابحث عن دريل، صاروخ، طقم طناجر، مضخة، براغي..." class="w-full bg-navy-light/90 border border-white/15 focus:border-steelBlue-light text-white placeholder-gray-400 text-sm rounded-xl py-2.5 pr-10 pl-4 focus:outline-none transition-all">
+                        <svg class="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- أزرار اليسار (إضافة منتج للمدير فقط + السلة + اتصال سريع) -->
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <!-- زر + في الهيدر (مخفي عن الزوار) -->
+                    <button onclick="openAddModal()" class="admin-only items-center gap-1.5 bg-steelBlue hover:bg-steelBlue-light text-white px-4 py-2.5 rounded-xl font-extrabold text-sm shadow-lg shadow-steelBlue/30 transition-all active:scale-95">
+                        <span class="text-lg font-black leading-none">+</span>
+                        <span>إضافة منتج</span>
+                    </button>
+
+                    <!-- زر الاتصال المباشر -->
+                    <a href="tel:+96170640190" class="hidden sm:flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-sm font-extrabold text-white transition-all">
+                        <svg class="w-4 h-4 text-steelBlue-light" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+                        <span dir="ltr">70 640 190</span>
+                    </a>
+
+                    <!-- أيقونة سلة المشتريات -->
+                    <button onclick="toggleCartDrawer()" title="سلة المشتريات" class="relative p-2.5 rounded-xl bg-white/10 hover:bg-steelBlue text-white transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-steelBlue-light text-white text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-navy">0</span>
+                    </button>
+
+                    <!-- زر قائمة الموبايل -->
+                    <button onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-navy-light border-t border-white/10 px-4 py-4 space-y-3">
+            <input type="text" oninput="handleSearchInput(this.value)" placeholder="ابحث عن منتج..." class="w-full bg-navy border border-white/15 text-white placeholder-gray-400 text-sm rounded-xl py-2.5 px-4 focus:outline-none">
+            <div class="grid grid-cols-2 gap-2 text-sm font-bold">
+                <a href="#top" onclick="selectCategory('all', false); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-white/10 text-white text-center">الرئيسية</a>
+                <a href="#categories-section" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-white/5 text-gray-200 text-center">الأقسام الأربعة</a>
+                <a href="#products-section" onclick="selectCategory('all', false); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-white/5 text-gray-200 text-center">جميع المنتجات</a>
+                <a href="#footer-contact" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-white/5 text-gray-200 text-center">تواصل معنا</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. البنر الرئيسي العريض (Hero Banner)
+    ====================================================================== -->
+    <section id="top" class="relative bg-navy overflow-hidden border-b border-white/10">
+        <div class="absolute inset-y-0 left-0 w-full lg:w-3/5 opacity-35 lg:opacity-65 pointer-events-none">
+            <img src="https://images.unsplash.com/photo-1581147036324-c17ac41dfa6c?auto=format&fit=crop&w=1600&q=85"
+                 alt="مجموعة عدة ومعدات صناعية أوروبية"
+                 onerror="this.style.display='none'"
+                 class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-l from-navy via-navy/85 to-transparent"></div>
+        </div>
+
+        <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-24 relative z-10">
+            <div class="max-w-3xl space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-steelBlue/20 border border-steelBlue-light/35 text-steelBlue-soft text-xs sm:text-sm font-extrabold">
+                    <span class="w-2 h-2 rounded-full bg-steelBlue-light"></span>
+                    <span>تشكيلة أوروبية متكاملة • ألمانية وإيطالية وأوروبية معتمدة</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
+                    قوة الأداء الأوروبي..
+                    <span class="block text-steelBlue-light mt-1.5">صُمّمت للمحترفين.</span>
+                </h1>
+
+                <p class="text-gray-300 text-base sm:text-lg lg:text-xl font-medium leading-relaxed max-w-2xl">
+                    مرحباً بكم في <strong class="text-white">يورو تولز (EUROTOOLS)</strong> — وجهتكم الأولى للعدة الصناعية الثقيلة، الأدوات المنزلية الفاخرة، الخردوات ومواد التثبيت، ومضخات المياه الأوروبية بأعلى معايير المتانة والجودة.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <a href="#categories-section" class="px-8 py-4 rounded-xl bg-steelBlue hover:bg-steelBlue-light text-white font-extrabold text-sm sm:text-base shadow-xl shadow-steelBlue/30 transition-all">
+                        تصفح أقسام المعرض
+                    </a>
+                    <a href="https://wa.me/96170640190?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%8A%D9%88%D8%B1%D9%88%20%D8%AA%D9%88%D9%84%D8%B2%20(%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D9%8A)%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%D9%83%D9%85" target="_blank" rel="noopener noreferrer" class="px-8 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base shadow-xl shadow-emerald-900/30 flex items-center gap-2.5 transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                        <span>اطلب عبر واتساب: <span dir="ltr">70 640 190</span></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. قسم مجلدات الأقسام الرئيسية الأربعة (4 Large Folder Cards Side-by-Side)
+    ====================================================================== -->
+    <section id="categories-section" class="max-w-[1520px] mx-auto w-full px-4 sm:px-6 lg:px-10 pt-14 pb-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div class="glass-pill px-6 py-3.5 rounded-2xl inline-block">
+                <h2 class="text-2xl sm:text-3xl font-black text-ink">تسوق حسب القسم</h2>
+                <p class="text-xs sm:text-sm text-ink-muted font-semibold mt-0.5">اختر المجلد المناسب لاستعراض كافة المعدات والأصناف المتوفرة بداخله</p>
+            </div>
+            <button onclick="selectCategory('all', true)" class="glass-pill self-start sm:self-auto px-5 py-2.5 rounded-xl text-sm font-extrabold text-steelBlue hover:bg-steelBlue hover:text-white transition-all">
+                عرض جميع الأصناف ←
+            </button>
+        </div>
+
+        <!-- شبكة 4 مجلدات كبيرة متجاورة بدون أسهم تمرير -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+
+            <!-- مجلد 1: العدة الصناعية (مجموعة عدة ومعدات صناعية) -->
+            <div id="folder-industrial" onclick="selectCategory('industrial', true)" class="folder-card rounded-3xl overflow-hidden cursor-pointer flex flex-col justify-between group relative">
+                <!-- لسان المجلد العلوي -->
+                <div class="bg-navy text-white px-5 py-2.5 flex items-center justify-between text-xs font-extrabold">
+                    <span class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-steelBlue-light" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg>
+                        مجلد القسم 01
+                    </span>
+                    <span id="count-badge-industrial" class="px-2.5 py-0.5 rounded-full bg-steelBlue text-white text-[11px]">0 أصناف</span>
+                </div>
+
+                <!-- زر تغيير الصورة (للمدير فقط) -->
+                <button type="button" onclick="event.stopPropagation(); openCategoryImgModal('industrial', 'العدة الصناعية')" class="admin-only absolute top-12 left-3 z-20 px-3 py-1.5 rounded-xl bg-navy/90 hover:bg-steelBlue text-white text-xs font-extrabold shadow-lg">
+                    تغيير صورة المجلد
+                </button>
+
+                <!-- صورة كبيرة لمجموعة عدة صناعية متكاملة -->
+                <div class="relative h-60 sm:h-64 w-full bg-surface-card overflow-hidden border-b border-borderSoft">
+                    <img id="cat-img-industrial"
+                         src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=1000&q=85"
+                         alt="مجموعة العدة الصناعية والكهربائية"
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x600/0D1B2A/FFFFFF?text=Industrial+Tools+Set';"
+                         class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy/60 via-navy/10 to-transparent"></div>
+                    <span class="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-white/95 text-navy text-xs font-black shadow">
+                        دريلات • صواريخ • مفاتيح وعدد
+                    </span>
+                </div>
+
+                <!-- تفاصيل المجلد -->
+                <div class="p-5 flex items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-black text-xl text-ink group-hover:text-steelBlue transition-colors">العدة الصناعية</h3>
+                        <p class="text-xs text-ink-muted font-semibold mt-1">تشكيلة كاملة من العدد الكهربائية واليدوية للورش</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-surface-muted group-hover:bg-steelBlue text-navy group-hover:text-white flex items-center justify-center shrink-0 transition-all font-black">
+                        ←
+                    </div>
+                </div>
+            </div>
+
+            <!-- مجلد 2: الأدوات المنزلية (مجموعة أدوات وأواني منزلية) -->
+            <div id="folder-household" onclick="selectCategory('household', true)" class="folder-card rounded-3xl overflow-hidden cursor-pointer flex flex-col justify-between group relative">
+                <div class="bg-navy text-white px-5 py-2.5 flex items-center justify-between text-xs font-extrabold">
+                    <span class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-steelBlue-light" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg>
+                        مجلد القسم 02
+                    </span>
+                    <span id="count-badge-household" class="px-2.5 py-0.5 rounded-full bg-steelBlue text-white text-[11px]">0 أصناف</span>
+                </div>
+
+                <button type="button" onclick="event.stopPropagation(); openCategoryImgModal('household', 'الأدوات المنزلية')" class="admin-only absolute top-12 left-3 z-20 px-3 py-1.5 rounded-xl bg-navy/90 hover:bg-steelBlue text-white text-xs font-extrabold shadow-lg">
+                    تغيير صورة المجلد
+                </button>
+
+                <!-- صورة كبيرة لمجموعة أدوات منزلية ومطبخية -->
+                <div class="relative h-60 sm:h-64 w-full bg-surface-card overflow-hidden border-b border-borderSoft">
+                    <img id="cat-img-household"
+                         src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85"
+                         alt="مجموعة الأدوات المنزلية وأطقم المطبخ"
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x600/0D1B2A/FFFFFF?text=Home+%26+Kitchen+Set';"
+                         class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy/60 via-navy/10 to-transparent"></div>
+                    <span class="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-white/95 text-navy text-xs font-black shadow">
+                        أطقم طناجر • أجهزة كهربائية • لوازم منزلية
+                    </span>
+                </div>
+
+                <div class="p-5 flex items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-black text-xl text-ink group-hover:text-steelBlue transition-colors">الأدوات المنزلية</h3>
+                        <p class="text-xs text-ink-muted font-semibold mt-1">أطقم طناجر ستانلس وأجهزة منزلية أوروبية حديثة</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-surface-muted group-hover:bg-steelBlue text-navy group-hover:text-white flex items-center justify-center shrink-0 transition-all font-black">
+                        ←
+                    </div>
+                </div>
+            </div>
+
+            <!-- مجلد 3: الخردوات (مجموعة خردوات وبراغي وأقفال) -->
+            <div id="folder-hardware" onclick="selectCategory('hardware', true)" class="folder-card rounded-3xl overflow-hidden cursor-pointer flex flex-col justify-between group relative">
+                <div class="bg-navy text-white px-5 py-2.5 flex items-center justify-between text-xs font-extrabold">
+                    <span class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-steelBlue-light" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg>
+                        مجلد القسم 03
+                    </span>
+                    <span id="count-badge-hardware" class="px-2.5 py-0.5 rounded-full bg-steelBlue text-white text-[11px]">0 أصناف</span>
+                </div>
+
+                <button type="button" onclick="event.stopPropagation(); openCategoryImgModal('hardware', 'الخردوات')" class="admin-only absolute top-12 left-3 z-20 px-3 py-1.5 rounded-xl bg-navy/90 hover:bg-steelBlue text-white text-xs font-extrabold shadow-lg">
+                    تغيير صورة المجلد
+                </button>
+
+                <!-- صورة كبيرة لمجموعة خردوات وبراغي ومستلزمات تثبيت -->
+                <div class="relative h-60 sm:h-64 w-full bg-surface-card overflow-hidden border-b border-borderSoft">
+                    <img id="cat-img-hardware"
+                         src="https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?auto=format&fit=crop&w=1000&q=85"
+                         alt="مجموعة الخردوات والبراغي والأقفال"
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x600/0D1B2A/FFFFFF?text=Hardware+%26+Fasteners';"
+                         class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy/60 via-navy/10 to-transparent"></div>
+                    <span class="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-white/95 text-navy text-xs font-black shadow">
+                        براغي • أقفال أمان • مفصلات ولوازم
+                    </span>
+                </div>
+
+                <div class="p-5 flex items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-black text-xl text-ink group-hover:text-steelBlue transition-colors">الخردوات</h3>
+                        <p class="text-xs text-ink-muted font-semibold mt-1">تشكيلة شاملة من البراغي والأقفال ومواد التثبيت</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-surface-muted group-hover:bg-steelBlue text-navy group-hover:text-white flex items-center justify-center shrink-0 transition-all font-black">
+                        ←
+                    </div>
+                </div>
+            </div>
+
+            <!-- مجلد 4: مضخات المياه والمعدات (مجموعة مضخات ومحركات) -->
+            <div id="folder-pumps" onclick="selectCategory('pumps', true)" class="folder-card rounded-3xl overflow-hidden cursor-pointer flex flex-col justify-between group relative">
+                <div class="bg-navy text-white px-5 py-2.5 flex items-center justify-between text-xs font-extrabold">
+                    <span class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-steelBlue-light" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg>
+                        مجلد القسم 04
+                    </span>
+                    <span id="count-badge-pumps" class="px-2.5 py-0.5 rounded-full bg-steelBlue text-white text-[11px]">0 أصناف</span>
+                </div>
+
+                <button type="button" onclick="event.stopPropagation(); openCategoryImgModal('pumps', 'مضخات المياه والمعدات')" class="admin-only absolute top-12 left-3 z-20 px-3 py-1.5 rounded-xl bg-navy/90 hover:bg-steelBlue text-white text-xs font-extrabold shadow-lg">
+                    تغيير صورة المجلد
+                </button>
+
+                <!-- صورة كبيرة لمجموعة مضخات مياه ومعدات -->
+                <div class="relative h-60 sm:h-64 w-full bg-surface-card overflow-hidden border-b border-borderSoft">
+                    <img id="cat-img-pumps"
+                         src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1000&q=85"
+                         alt="مجموعة مضخات المياه والمحركات الأوروبية"
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x600/0D1B2A/FFFFFF?text=Water+Pumps+%26+Motors';"
+                         class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy/60 via-navy/10 to-transparent"></div>
+                    <span class="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-white/95 text-navy text-xs font-black shadow">
+                        مضخات إيطالية • غواطس • محركات ضغط
+                    </span>
+                </div>
+
+                <div class="p-5 flex items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-black text-xl text-ink group-hover:text-steelBlue transition-colors">مضخات المياه والمعدات</h3>
+                        <p class="text-xs text-ink-muted font-semibold mt-1">مضخات مياه منزلية وصناعية عالية الكفاءة</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-surface-muted group-hover:bg-steelBlue text-navy group-hover:text-white flex items-center justify-center shrink-0 transition-all font-black">
+                        ←
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. قسم المنتجات وشريط التنقل السريع بين الأقسام
+    ====================================================================== -->
+    <section id="products-section" class="max-w-[1520px] mx-auto w-full px-4 sm:px-6 lg:px-10 pt-8 pb-20 flex-grow">
+
+        <!-- رأس القسم + أزرار الفلترة السريعة للعودة إلى الكل أو التبديل بين الأقسام -->
+        <div class="glass-pill rounded-3xl p-5 sm:p-6 mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div>
+                <div class="flex items-center gap-2.5">
+                    <span class="w-3 h-7 rounded-full bg-steelBlue"></span>
+                    <h2 id="active-section-title" class="text-2xl sm:text-3xl font-black text-ink">جميع منتجات المعرض</h2>
+                </div>
+                <p id="active-section-subtitle" class="text-xs sm:text-sm text-ink-muted font-semibold mt-1">
+                    اختر أي منتج لإضافته إلى السلة أو اطلبه مباشرة عبر واتساب
+                </p>
+            </div>
+
+            <!-- أزرار التبويب السريع -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="selectCategory('all', false)" data-filter="all" class="filter-pill px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-steelBlue text-white shadow transition-all">
+                    الكل (<span id="pill-count-all">0</span>)
+                </button>
+                <button onclick="selectCategory('industrial', false)" data-filter="industrial" class="filter-pill px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-surface-muted text-ink hover:bg-gray-200 transition-all">
+                    العدة الصناعية (<span id="pill-count-industrial">0</span>)
+                </button>
+                <button onclick="selectCategory('household', false)" data-filter="household" class="filter-pill px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-surface-muted text-ink hover:bg-gray-200 transition-all">
+                    الأدوات المنزلية (<span id="pill-count-household">0</span>)
+                </button>
+                <button onclick="selectCategory('hardware', false)" data-filter="hardware" class="filter-pill px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-surface-muted text-ink hover:bg-gray-200 transition-all">
+                    الخردوات (<span id="pill-count-hardware">0</span>)
+                </button>
+                <button onclick="selectCategory('pumps', false)" data-filter="pumps" class="filter-pill px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-surface-muted text-ink hover:bg-gray-200 transition-all">
+                    مضخات المياه (<span id="pill-count-pumps">0</span>)
+                </button>
+            </div>
+        </div>
+
+        <!-- شبكة المنتجات العريضة (4 أعمدة على الشاشات الكبيرة) -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- يتم توليد المنتجات تلقائياً هنا -->
+        </div>
+
+        <!-- رسالة في حال عدم وجود منتجات مطابقة للبحث -->
+        <div id="empty-products-box" class="hidden glass-pill rounded-3xl p-12 text-center space-y-4">
+            <div class="text-4xl">🔍</div>
+            <h3 class="text-xl font-black text-ink">لا توجد منتجات مطابقة لبحثك حالياً</h3>
+            <p class="text-sm text-ink-muted">يمكنك العودة لعرض جميع المنتجات أو التواصل معنا عبر واتساب للاستفسار عن أي قطعة.</p>
+            <button onclick="resetFilters()" class="px-6 py-2.5 rounded-xl bg-steelBlue text-white font-extrabold text-sm">
+                عرض كل المنتجات
+            </button>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. شريط الثقة الأزرق السفلي + الفوتر الكحلي (Bottom Trust Bar & Footer)
+    ====================================================================== -->
+    <div class="w-full bg-steelBlue-dark text-white py-3.5 px-4 border-t border-white/15">
+        <div class="max-w-[1520px] mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-extrabold text-center">
+            <span>✓ بضائع أوروبية مكفولة 100%</span>
+            <span class="hidden sm:inline text-white/40">|</span>
+            <span>✓ شحن وتوصيل سريع لكافة المناطق</span>
+            <span class="hidden sm:inline text-white/40">|</span>
+            <span>✓ خدمة عملاء وطلبات مباشرة: <a href="tel:+96170640190" class="underline hover:text-steelBlue-soft" dir="ltr">70 640 190</a></span>
+            <span class="hidden sm:inline text-white/40">|</span>
+            <span>✓ أسعار تنافسية للجملة والمفرق</span>
+        </div>
+    </div>
+
+    <footer id="footer-contact" class="bg-navy text-gray-300 border-t border-white/10">
+        <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                <div class="space-y-3">
+                    <div class="font-en font-black text-2xl text-white">
+                        EURO<span class="text-steelBlue-light">TOOLS</span>
+                    </div>
+                    <p class="text-sm font-bold text-steelBlue-soft">يورو تولز — المعرض الأوروبي</p>
+                    <p class="text-xs text-gray-400 leading-relaxed max-w-sm">
+                        متخصصون في استيراد وبيع أجود أنواع العدة الصناعية، الأدوات المنزلية، الخردوات، ومضخات المياه الأوروبية المعتمدة.
+                    </p>
+                </div>
+
+                <div class="space-y-2.5">
+                    <h4 class="text-white font-black text-base">أقسام المعرض</h4>
+                    <ul class="space-y-1.5 text-sm">
+                        <li><a href="#products-section" onclick="selectCategory('industrial', true)" class="hover:text-steelBlue-light transition-colors">• العدة الصناعية والكهربائية</a></li>
+                        <li><a href="#products-section" onclick="selectCategory('household', true)" class="hover:text-steelBlue-light transition-colors">• الأدوات المنزلية وأطقم المطبخ</a></li>
+                        <li><a href="#products-section" onclick="selectCategory('hardware', true)" class="hover:text-steelBlue-light transition-colors">• الخردوات والبراغي والأقفال</a></li>
+                        <li><a href="#products-section" onclick="selectCategory('pumps', true)" class="hover:text-steelBlue-light transition-colors">• مضخات المياه والمعدات</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-white font-black text-base">تواصل معنا مباشرة</h4>
+                    <p class="text-xs text-gray-400">للاستفسار عن الأسعار وتوافر القطع والطلبيات:</p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://wa.me/96170640190?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%8A%D9%88%D8%B1%D9%88%20%D8%AA%D9%88%D9%84%D8%B2%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm flex items-center gap-2 transition-all">
+                            <span>واتساب:</span>
+                            <span dir="ltr">70 640 190</span>
+                        </a>
+                        <a href="tel:+96170640190" class="px-4 py-2.5 rounded-xl bg-steelBlue hover:bg-steelBlue-light text-white font-extrabold text-sm flex items-center gap-2 transition-all">
+                            <span>اتصال:</span>
+                            <span dir="ltr">70 640 190</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-white/10 text-center text-xs text-gray-400">
+                © 2026 EUROTOOLS - يورو تولز (المعرض الأوروبي). جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         6. زر الواتساب العائم الدائم في الزاوية اليمنى السفلى (70640190)
+    ====================================================================== -->
+    <a href="https://wa.me/96170640190?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%8A%D9%88%D8%B1%D9%88%20%D8%AA%D9%88%D9%84%D8%B2%20(%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D9%8A)%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC"
+       target="_blank"
+       rel="noopener noreferrer"
+       title="تواصل معنا مباشرة عبر واتساب 70640190"
+       class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3 rounded-full shadow-2xl shadow-emerald-950/40 border-2 border-white/80 transition-all hover:scale-105 active:scale-95">
+        <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <div class="leading-tight text-right">
+            <div class="text-[10px] font-bold text-emerald-100">تواصل واتساب</div>
+            <div class="text-sm font-black tracking-wide" dir="ltr">70 640 190</div>
+        </div>
+    </a>
+
+    <!-- =====================================================================
+         7. زر (+) العائم في الزاوية اليسرى السفلى (مخفي عن الزوار - للمدير فقط)
+    ====================================================================== -->
+    <button onclick="openAddModal()"
+            title="إضافة صنف وصورة جديدة"
+            class="admin-only fixed bottom-5 left-5 z-40 w-14 h-14 rounded-full bg-steelBlue hover:bg-steelBlue-light text-white shadow-2xl shadow-steelBlue/50 border-2 border-white items-center justify-center text-3xl font-black transition-all hover:scale-110 active:scale-95">
+        +
+    </button>
+
+    <!-- =====================================================================
+         نافذة إضافة منتج جديد وتحميل الصور (خاصة بالمدير فقط)
+    ====================================================================== -->
+    <div id="add-product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeAddModal()" class="absolute inset-0 bg-navy/80 backdrop-blur-sm"></div>
+        <div class="relative bg-white border border-borderSoft rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl z-10 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-borderSoft pb-4 mb-5">
+                <div>
+                    <h3 class="text-xl font-black text-ink">إضافة منتج وصورة جديدة</h3>
+                    <p class="text-xs text-ink-muted font-semibold mt-0.5">اختر القسم المناسب وحمّل صورة المنتج من جهازك مباشرة</p>
+                </div>
+                <button onclick="closeAddModal()" class="w-9 h-9 rounded-xl bg-surface-muted hover:bg-gray-200 text-ink font-black">✕</button>
+            </div>
+
+            <form onsubmit="handleAddProduct(event)" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-extrabold text-ink mb-1">القسم (المجلد) *</label>
+                        <select id="prod-category" required class="w-full bg-surface-muted border border-borderSoft focus:border-steelBlue rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none">
+                            <option value="industrial">العدة الصناعية</option>
+                            <option value="household">الأدوات المنزلية</option>
+                            <option value="hardware">الخردوات</option>
+                            <option value="pumps">مضخات المياه والمعدات</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold text-ink mb-1">اسم المنتج *</label>
+                        <input type="text" id="prod-name" oninput="updateLivePreview()" required placeholder="مثال: دريل شحن ألماني 20V" class="w-full bg-surface-muted border border-borderSoft focus:border-steelBlue rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold text-ink mb-1">المواصفات المختصرة</label>
+                        <input type="text" id="prod-specs" oninput="updateLivePreview()" placeholder="مثال: بطاريتين • كفالة سنتين" class="w-full bg-surface-muted border border-borderSoft focus:border-steelBlue rounded-xl px-3.5 py-2.5 text-sm focus:outline-none">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-extrabold text-ink mb-1">السعر ($)</label>
+                            <input type="number" step="0.01" id="prod-price" oninput="updateLivePreview()" placeholder="85.00" class="w-full bg-surface-muted border border-borderSoft focus:border-steelBlue rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-ink mb-1">الشارة / المنشأ</label>
+                            <select id="prod-badge" onchange="updateLivePreview()" class="w-full bg-surface-muted border border-borderSoft focus:border-steelBlue rounded-xl px-3 py-2.5 text-xs font-bold focus:outline-none">
+                                <option value="أوروبي أصلي">أوروبي أصلي</option>
+                                <option value="صناعة ألمانية">صناعة ألمانية</option>
+                                <option value="صناعة إيطالية">صناعة إيطالية</option>
+                                <option value="الأكثر مبيعاً">الأكثر مبيعاً</option>
+                                <option value="عرض خاص">عرض خاص</option>
+                                <option value="">بدون شارة</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold text-ink mb-1">تحميل صورة من الجهاز:</label>
+                        <input type="file" accept="image/*" onchange="handleFileSelect(event)" class="block w-full text-xs text-ink-muted file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-steelBlue file:text-white hover:file:bg-steelBlue-light cursor-pointer">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold text-ink mb-1">أو رابط الصورة (GitHub / URL):</label>
+                        <input type="text" id="prod-url" oninput="handleUrlInput()" placeholder="images/product-1.jpg" dir="ltr" class="w-full bg-surface-muted border border-borderSoft focus:border-steelBlue rounded-xl px-3.5 py-2 text-xs focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- المعاينة المباشرة للبطاقة -->
+                <div class="flex flex-col justify-between bg-surface-muted rounded-2xl p-4 border border-borderSoft">
+                    <div>
+                        <div class="text-xs font-extrabold text-ink-muted mb-2 text-center">معاينة البطاقة قبل الحفظ</div>
+                        <div class="bg-white rounded-2xl border border-borderSoft overflow-hidden shadow-sm">
+                            <div id="preview-img-box" class="h-44 bg-surface-card border-b border-borderSoft flex items-center justify-center text-xs text-ink-muted font-bold p-3">
+                                معاينة الصورة
+                            </div>
+                            <div class="p-4 text-center space-y-1">
+                                <h4 id="preview-name" class="font-extrabold text-sm text-ink">اسم المنتج يظهر هنا</h4>
+                                <p id="preview-specs" class="text-xs text-ink-muted">المواصفات المختصرة للمنتج</p>
+                                <div class="pt-1.5 flex items-center justify-center gap-2">
+                                    <span id="preview-price" class="font-black text-base text-navy">$85.00</span>
+                                    <span id="preview-badge" class="px-2 py-0.5 rounded bg-steelBlue text-white text-[10px] font-bold">أوروبي أصلي</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="mt-4 w-full py-3 rounded-xl bg-steelBlue hover:bg-steelBlue-light text-white font-extrabold text-sm shadow-lg shadow-steelBlue/30 transition-all">
+                        حفظ ونشر المنتج في القسم
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         نافذة تغيير صورة المجلد (خاصة بالمدير فقط)
+    ====================================================================== -->
+    <div id="cat-img-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeCategoryImgModal()" class="absolute inset-0 bg-navy/80 backdrop-blur-sm"></div>
+        <div class="relative bg-white border border-borderSoft rounded-3xl max-w-md w-full p-6 shadow-2xl z-10 space-y-4">
+            <div class="flex items-center justify-between border-b border-borderSoft pb-3">
+                <h3 id="cat-img-modal-title" class="text-lg font-black text-ink">تغيير صورة المجلد</h3>
+                <button onclick="closeCategoryImgModal()" class="w-8 h-8 rounded-xl bg-surface-muted hover:bg-gray-200 text-ink font-bold">✕</button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-extrabold text-ink mb-1.5">ارفع صورة مجموعة عدة من جهازك:</label>
+                    <input type="file" accept="image/*" onchange="handleCategoryImgUpload(event)" class="block w-full text-xs text-ink-muted file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-steelBlue file:text-white hover:file:bg-steelBlue-light cursor-pointer">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-ink mb-1.5">أو ضع رابط الصورة المباشر:</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="cat-img-url-input" placeholder="images/folder.jpg" dir="ltr" class="flex-grow bg-surface-muted border border-borderSoft focus:border-steelBlue rounded-xl px-3 py-2 text-xs focus:outline-none">
+                        <button type="button" onclick="saveCategoryImgUrl(document.getElementById('cat-img-url-input').value.trim())" class="px-4 py-2 rounded-xl bg-steelBlue text-white font-extrabold text-xs">حفظ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         نافذة تغيير صورة الخلفية 3D (خاصة بالمدير فقط)
+    ====================================================================== -->
+    <div id="bg-settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeBgModal()" class="absolute inset-0 bg-navy/80 backdrop-blur-sm"></div>
+        <div class="relative bg-white border border-borderSoft rounded-3xl max-w-md w-full p-6 shadow-2xl z-10 space-y-4">
+            <div class="flex items-center justify-between border-b border-borderSoft pb-3">
+                <h3 class="text-lg font-black text-ink">تغيير صورة الخلفية 3D</h3>
+                <button onclick="closeBgModal()" class="w-8 h-8 rounded-xl bg-surface-muted hover:bg-gray-200 text-ink font-bold">✕</button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-extrabold text-ink mb-1.5">ارفع صورة من جهازك:</label>
+                    <input type="file" accept="image/*" onchange="handleBgFileUpload(event)" class="block w-full text-xs text-ink-muted file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-steelBlue file:text-white cursor-pointer">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-ink mb-1.5">أو ضع رابط صورة مباشر:</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="custom-bg-input" placeholder="https://..." dir="ltr" class="flex-grow bg-surface-muted border border-borderSoft rounded-xl px-3 py-2 text-xs focus:outline-none">
+                        <button type="button" onclick="applyCustomBg(document.getElementById('custom-bg-input').value.trim())" class="px-4 py-2 rounded-xl bg-steelBlue text-white font-extrabold text-xs">تطبيق</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         سلة المشتريات الجانبية (Cart Drawer)
+    ====================================================================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCartDrawer()" class="absolute inset-0 bg-navy/70 backdrop-blur-xs"></div>
+        <div class="absolute inset-y-0 left-0 max-w-md w-full bg-surface-muted shadow-2xl flex flex-col justify-between z-10">
+            <div class="bg-navy text-white p-5 flex items-center justify-between">
+                <h3 class="text-lg font-black">سلة طلبات يورو تولز</h3>
+                <button onclick="toggleCartDrawer()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 font-bold">✕</button>
+            </div>
+
+            <div id="cart-items-container" class="p-4 space-y-3 overflow-y-auto flex-grow">
+                <!-- محتويات السلة -->
+            </div>
+
+            <div class="bg-white p-5 border-t border-borderSoft space-y-4">
+                <div class="flex items-center justify-between font-black text-lg text-ink">
+                    <span>المجموع التقديري:</span>
+                    <span id="cart-total-price" class="text-steelBlue">$0.00</span>
+                </div>
+                <button onclick="checkoutViaWhatsApp()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
+                    <span>إرسال الطلب عبر واتساب (<span dir="ltr">70 640 190</span>)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         إشعار أنيق (Toast)
+    ====================================================================== -->
+    <div id="toast-box" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 hidden">
+        <div class="bg-navy text-white px-5 py-3 rounded-2xl shadow-2xl border border-steelBlue-light/50 flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span id="toast-message" class="text-xs sm:text-sm font-extrabold">تمت العملية بنجاح</span>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         البرمجة التفاعلية (JAVASCRIPT)
+    ====================================================================== -->
+    <script>
+        // =====================================================================
+        // قاعدة بيانات المنتجات الافتراضية (تتوزع على الأقسام الأربعة)
+        // =====================================================================
+        const defaultProducts = [
+            {
+                id: 101,
+                category: 'industrial',
+                name: 'دريل شحن صناعي برو 20V',
+                specs: 'محرك Brushless • بطاريتين ليثيوم • حقيبة متكاملة',
+                price: 89.99,
+                badge: 'صناعة ألمانية',
+                image: '',
+                svgType: 'drill'
+            },
+            {
+                id: 102,
+                category: 'industrial',
+                name: 'صاروخ جلخ وقص صناعي 1250W',
+                specs: 'تحمل شاق • سرعات متغيرة • حماية من الحمل الزائد',
+                price: 64.50,
+                badge: 'أوروبي أصلي',
+                image: '',
+                svgType: 'grinder'
+            },
+            {
+                id: 103,
+                category: 'industrial',
+                name: 'طقم مفاتيح ربط وبوكسات 108 قطع',
+                specs: 'فولاذ كروم فاناديوم • حقيبة معدنية محكمة',
+                price: 75.00,
+                badge: 'الأكثر مبيعاً',
+                image: '',
+                svgType: 'wrench'
+            },
+            {
+                id: 104,
+                category: 'household',
+                name: 'طقم طناجر ستانلس ستيل أوروبي 12 قطعة',
+                specs: 'ستانلس 18/10 • قاعدة حرارية 9 طبقات • أغطية زجاجية',
+                price: 135.00,
+                badge: 'أوروبي أصلي',
+                image: '',
+                svgType: 'cookware'
+            },
+            {
+                id: 105,
+                category: 'household',
+                name: 'خلاط ومحضرة طعام أوروبية 1500W',
+                specs: 'شفرات تيتانيوم • وعاء زجاجي سميك • 6 سرعات',
+                price: 78.00,
+                badge: 'صناعة إيطالية',
+                image: '',
+                svgType: 'blender'
+            },
+            {
+                id: 106,
+                category: 'hardware',
+                name: 'علبة براغي وصواميل ستانلس 580 قطعة',
+                specs: 'مقاومة للصدأ • مقاسات متنوعة مع علبة تنظيم',
+                price: 19.99,
+                badge: 'أوروبي أصلي',
+                image: '',
+                svgType: 'bolts'
+            },
+            {
+                id: 107,
+                category: 'hardware',
+                name: 'قفل أمان أوروبي مصفح ضد الكسر',
+                specs: 'قلب نحاسي صافي • 5 مفاتيح كمبيوتر مشفرة',
+                price: 18.50,
+                badge: 'صناعة إيطالية',
+                image: '',
+                svgType: 'lock'
+            },
+            {
+                id: 108,
+                category: 'pumps',
+                name: 'مضخة مياه إيطالية 1 حصان أوتوماتيك',
+                specs: 'ملف نحاسي صافي • ضغط قوي • تشغيل هادئ',
+                price: 115.00,
+                badge: 'صناعة إيطالية',
+                image: '',
+                svgType: 'pump'
+            }
+        ];
+
+        let products = JSON.parse(localStorage.getItem('eurotools_v4_products')) || defaultProducts;
+        let cart = JSON.parse(localStorage.getItem('eurotools_v4_cart')) || [];
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let uploadedImageBase64 = '';
+        let isAdminMode = false;
+
+        const categoryLabels = {
+            all: ['جميع منتجات المعرض', 'تصفح كافة المعدات والأصناف الأوروبية المتوفرة لدينا'],
+            industrial: ['مجلد: العدة الصناعية', 'دريلات، صواريخ، مفاتيح ربط، ومعدات الورش الاحترافية'],
+            household: ['مجلد: الأدوات المنزلية', 'أطقم طناجر ستانلس ستيل، خلاطات، وأجهزة منزلية أوروبية'],
+            hardware: ['مجلد: الخردوات ومواد التثبيت', 'براغي، صواميل، أقفال أمان، مفصلات ومستلزمات الصيانة'],
+            pumps: ['مجلد: مضخات المياه والمعدات', 'مضخات مياه منزلية وصناعية وغواطس عالية الأداء']
+        };
+
+        // =====================================================================
+        // رسم الأيقونات النظيفة عند عدم وجود صورة مرفوعة
+        // =====================================================================
+        function getCleanSVG(type) {
+            const svgs = {
+                drill: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 7h4l2 3v3h-3v5a2 2 0 01-2 2h-2a2 2 0 01-2-2v-5H6a2 2 0 01-2-2V9a2 2 0 012-2h8zm6 4h3m-9-4V5a1 1 0 011-1h2a1 1 0 011 1v2"/>`,
+                grinder: `<circle cx="12" cy="12" r="6" stroke-width="1.5"/><circle cx="12" cy="12" r="2" stroke-width="1.5"/><path stroke-linecap="round" stroke-width="1.5" d="M18 12h4M12 6V2"/>`,
+                wrench: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>`,
+                pump: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v4m-3 0h6m-7 4h8v6H8v-6zm8 2h4v2h-4m-8 0H4v2h4"/>`,
+                bolts: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3h6l1 3H8l1-3zm1 3v13l2 2 2-2V6m-5 3h6m-6 3h6m-6 3h6"/>`,
+                cookware: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 10h16v7a3 3 0 01-3 3H7a3 3 0 01-3-3v-7zm2-3h12m-8-2h4M2 11h2m16 0h2"/>`,
+                blender: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 3h8l-1 11H9L8 3zm1 11h6v5a2 2 0 01-2 2h-2a2 2 0 01-2-2v-5z"/>`,
+                lock: `<rect x="5" y="11" width="14" height="10" rx="2" stroke-width="1.5"/><path stroke-linecap="round" stroke-width="1.5" d="M8 11V7a4 4 0 118 0v4"/><circle cx="12" cy="16" r="1.5" fill="currentColor"/>`
+            };
+            const path = svgs[type] || svgs.drill;
+            const adminHint = isAdminMode ? `<span class="text-[11px] text-steelBlue font-extrabold mt-2">اضغط + لرفع صورة المنتج</span>` : '';
+            return `
+                <div class="w-full h-full flex flex-col items-center justify-center text-navy/55 group-hover:text-steelBlue transition-colors">
+                    <svg class="w-20 h-20" fill="none" stroke="currentColor" viewBox="0 0 24 24">${path}</svg>
+                    ${adminHint}
+                </div>
+            `;
+        }
+
+        function getProductVisual(product) {
+            if (product.image && product.image.trim() !== '') {
+                return `
+                    <img src="${product.image}" alt="${product.name}"
+                         onerror="this.onerror=null; this.parentElement.innerHTML=getCleanSVG('${product.svgType}');"
+                         class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-300">
+                `;
+            }
+            return getCleanSVG(product.svgType);
+        }
+
+        // =====================================================================
+        // اختيار القسم / المجلد والتمرير السلس
+        // =====================================================================
+        function selectCategory(cat, shouldScroll = true) {
+            activeCategory = cat;
+
+            // تحديث تمييز المجلدات الأربعة
+            ['industrial', 'household', 'hardware', 'pumps'].forEach(key => {
+                const folder = document.getElementById(`folder-${key}`);
+                if (folder) {
+                    if (key === cat) folder.classList.add('active-folder');
+                    else folder.classList.remove('active-folder');
+                }
+            });
+
+            // تحديث أزرار الفلترة السريعة
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                if (btn.dataset.filter === cat) {
+                    btn.className = 'filter-pill px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-steelBlue text-white shadow transition-all';
+                } else {
+                    btn.className = 'filter-pill px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-surface-muted text-ink hover:bg-gray-200 transition-all';
+                }
+            });
+
+            // تحديث عنوان القسم
+            const info = categoryLabels[cat] || categoryLabels.all;
+            document.getElementById('active-section-title').textContent = info[0];
+            document.getElementById('active-section-subtitle').textContent = info[1];
+
+            renderProducts();
+
+            if (shouldScroll) {
+                document.getElementById('products-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function handleSearchInput(val) {
+            searchQuery = val.trim().toLowerCase();
+            renderProducts();
+        }
+
+        function resetFilters() {
+            searchQuery = '';
+            const headerSearch = document.getElementById('header-search-input');
+            if (headerSearch) headerSearch.value = '';
+            selectCategory('all', false);
+        }
+
+        function updateCategoryCounts() {
+            const counts = { all: products.length, industrial: 0, household: 0, hardware: 0, pumps: 0 };
+            products.forEach(p => {
+                if (counts[p.category] !== undefined) counts[p.category] += 1;
+            });
+
+            Object.keys(counts).forEach(k => {
+                const pillEl = document.getElementById(`pill-count-${k}`);
+                if (pillEl) pillEl.textContent = counts[k];
+
+                const badgeEl = document.getElementById(`count-badge-${k}`);
+                if (badgeEl) badgeEl.textContent = `${counts[k]} أصناف`;
+            });
+        }
+
+        function renderProducts() {
+            updateCategoryCounts();
+
+            const filtered = products.filter(p => {
+                const matchCat = activeCategory === 'all' || p.category === activeCategory;
+                const matchQ = !searchQuery || p.name.toLowerCase().includes(searchQuery) || p.specs.toLowerCase().includes(searchQuery);
+                return matchCat && matchQ;
+            });
+
+            const grid = document.getElementById('products-grid');
+            const emptyBox = document.getElementById('empty-products-box');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyBox.classList.remove('hidden');
+                return;
+            }
+
+            emptyBox.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => {
+                const priceText = product.price ? `$${Number(product.price).toFixed(2)}` : 'اطلب السعر';
+                const badgeHTML = product.badge
+                    ? `<span class="px-2.5 py-1 rounded-lg bg-steelBlue text-white text-[11px] font-extrabold shadow-xs">${product.badge}</span>`
+                    : '';
+
+                const deleteBtnHTML = isAdminMode
+                    ? `<button onclick="deleteProduct(${product.id})" title="حذف المنتج" class="absolute top-3 left-3 w-8 h-8 rounded-xl bg-white/95 hover:bg-red-500 text-gray-600 hover:text-white border border-borderSoft flex items-center justify-center text-xs font-black shadow transition-all">✕</button>`
+                    : '';
+
+                return `
+                    <div class="product-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+                        <div>
+                            <div class="relative h-56 bg-surface-card border-b border-borderSoft flex items-center justify-center overflow-hidden">
+                                ${getProductVisual(product)}
+                                ${deleteBtnHTML}
+                            </div>
+
+                            <div class="p-5 text-center space-y-2">
+                                <h3 class="font-black text-ink text-base sm:text-lg line-clamp-1">${product.name}</h3>
+                                <p class="text-xs text-ink-muted font-medium line-clamp-2 min-h-[2rem]">${product.specs}</p>
+
+                                <div class="pt-2 flex items-center justify-center gap-2.5">
+                                    <span class="text-xl font-black text-navy">${priceText}</span>
+                                    ${badgeHTML}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-5 pb-5 flex items-center gap-2.5">
+                            <button onclick="addToCart(${product.id})" class="flex-grow py-3 rounded-xl bg-surface-muted hover:bg-steelBlue text-navy hover:text-white font-extrabold text-xs sm:text-sm border border-borderSoft hover:border-steelBlue transition-all">
+                                + أضف للسلة
+                            </button>
+                            <a href="https://wa.me/96170640190?text=${encodeURIComponent('مرحباً يورو تولز (المعرض الأوروبي)، أرغب بالاستفسار وطلب: ' + product.name)}" target="_blank" rel="noopener noreferrer" title="اطلب عبر واتساب 70640190" class="px-3.5 py-3 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-600 hover:text-white border border-emerald-200 font-extrabold text-xs flex items-center gap-1 transition-all">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                                <span>واتساب</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =====================================================================
+        // نظام الإدارة المخفي (10 ضغطات متتالية سريعة على شعار EUROTOOLS)
+        // =====================================================================
+        let logoTapCount = 0;
+        let logoTapTimer = null;
+
+        function initAdminState() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('admin') === 'euro' || localStorage.getItem('eurotools_admin') === '1') {
+                enableAdminMode(false);
+            }
+        }
+
+        function handleLogoSecretTap() {
+            if (isAdminMode) {
+                selectCategory('all', false);
+                return;
+            }
+            logoTapCount += 1;
+            clearTimeout(logoTapTimer);
+            if (logoTapCount >= 10) {
+                logoTapCount = 0;
+                enableAdminMode(true);
+            } else {
+                logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 3000);
+            }
+        }
+
+        function enableAdminMode(notify = true) {
+            isAdminMode = true;
+            localStorage.setItem('eurotools_admin', '1');
+            document.body.classList.add('is-admin');
+            renderProducts();
+            if (notify) showToast('تم فتح لوحة الإدارة! يمكنك الآن إضافة الأصناف وتحميل الصور.');
+        }
+
+        function exitAdminMode() {
+            isAdminMode = false;
+            localStorage.removeItem('eurotools_admin');
+            document.body.classList.remove('is-admin');
+            renderProducts();
+            showToast('تم إغلاق وضع الإدارة');
+        }
+
+        // =====================================================================
+        // إضافة منتج وتحميل الصور (خاصة بالمدير فقط)
+        // =====================================================================
+        function openAddModal() {
+            if (!isAdminMode) return;
+            uploadedImageBase64 = '';
+            document.getElementById('add-product-modal').classList.remove('hidden');
+            document.getElementById('add-product-modal').classList.add('flex');
+            updateLivePreview();
+        }
+
+        function closeAddModal() {
+            document.getElementById('add-product-modal').classList.add('hidden');
+            document.getElementById('add-product-modal').classList.remove('flex');
+        }
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 650;
+                    let w = img.width, h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    uploadedImageBase64 = canvas.toDataURL('image/jpeg', 0.84);
+                    updateLivePreview();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleUrlInput() {
+            uploadedImageBase64 = '';
+            updateLivePreview();
+        }
+
+        function updateLivePreview() {
+            const name = document.getElementById('prod-name').value.trim() || 'اسم المنتج يظهر هنا';
+            const specs = document.getElementById('prod-specs').value.trim() || 'المواصفات المختصرة للمنتج';
+            const price = document.getElementById('prod-price').value;
+            const badge = document.getElementById('prod-badge').value;
+            const urlImg = document.getElementById('prod-url').value.trim();
+
+            document.getElementById('preview-name').textContent = name;
+            document.getElementById('preview-specs').textContent = specs;
+            document.getElementById('preview-price').textContent = price ? `$${Number(price).toFixed(2)}` : 'اطلب السعر';
+
+            const badgeEl = document.getElementById('preview-badge');
+            if (badge) {
+                badgeEl.textContent = badge;
+                badgeEl.classList.remove('hidden');
+            } else {
+                badgeEl.classList.add('hidden');
+            }
+
+            const imgBox = document.getElementById('preview-img-box');
+            const finalImg = uploadedImageBase64 || urlImg;
+            if (finalImg) {
+                imgBox.innerHTML = `<img src="${finalImg}" class="w-full h-full object-contain">`;
+            } else {
+                imgBox.textContent = 'معاينة الصورة';
+            }
+        }
+
+        function handleAddProduct(e) {
+            e.preventDefault();
+            if (!isAdminMode) return;
+            const category = document.getElementById('prod-category').value;
+            const name = document.getElementById('prod-name').value.trim();
+            const specs = document.getElementById('prod-specs').value.trim() || 'جودة أوروبية معتمدة • متوفر في المعرض';
+            const priceVal = document.getElementById('prod-price').value;
+            const badge = document.getElementById('prod-badge').value;
+            const urlImg = document.getElementById('prod-url').value.trim();
+
+            const svgMap = { industrial: 'drill', household: 'cookware', hardware: 'bolts', pumps: 'pump' };
+
+            const newProduct = {
+                id: Date.now(),
+                category,
+                name,
+                specs,
+                price: priceVal ? parseFloat(priceVal) : null,
+                badge,
+                image: uploadedImageBase64 || urlImg,
+                svgType: svgMap[category] || 'drill'
+            };
+
+            products.unshift(newProduct);
+            localStorage.setItem('eurotools_v4_products', JSON.stringify(products));
+
+            closeAddModal();
+            e.target.reset();
+            uploadedImageBase64 = '';
+            selectCategory(category, true);
+            showToast('تم إضافة الصنف والصورة بنجاح!');
+        }
+
+        function deleteProduct(id) {
+            if (!isAdminMode) return;
+            products = products.filter(p => p.id !== id);
+            localStorage.setItem('eurotools_v4_products', JSON.stringify(products));
+            renderProducts();
+            showToast('تم حذف الصنف');
+        }
+
+        function exportProductsJSON() {
+            const data = JSON.stringify(products, null, 2);
+            const ta = document.createElement('textarea');
+            ta.value = data;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('تم نسخ كود المنتجات! الصقه في ملف GitHub للحفظ الدائم');
+        }
+
+        // =====================================================================
+        // تخصيص صور المجلدات الأربعة والخلفية 3D
+        // =====================================================================
+        let activeCategoryKey = '';
+
+        function initCategoryImages() {
+            const saved = JSON.parse(localStorage.getItem('eurotools_v4_cat_images') || '{}');
+            Object.keys(saved).forEach(key => {
+                const imgEl = document.getElementById(`cat-img-${key}`);
+                if (imgEl && saved[key]) imgEl.src = saved[key];
+            });
+        }
+
+        function openCategoryImgModal(key, label) {
+            if (!isAdminMode) return;
+            activeCategoryKey = key;
+            document.getElementById('cat-img-modal-title').textContent = `تغيير صورة مجلد: ${label}`;
+            document.getElementById('cat-img-url-input').value = '';
+            document.getElementById('cat-img-modal').classList.remove('hidden');
+            document.getElementById('cat-img-modal').classList.add('flex');
+        }
+
+        function closeCategoryImgModal() {
+            document.getElementById('cat-img-modal').classList.add('hidden');
+            document.getElementById('cat-img-modal').classList.remove('flex');
+        }
+
+        function saveCategoryImgUrl(url) {
+            if (!url || !activeCategoryKey) return;
+            const saved = JSON.parse(localStorage.getItem('eurotools_v4_cat_images') || '{}');
+            saved[activeCategoryKey] = url;
+            localStorage.setItem('eurotools_v4_cat_images', JSON.stringify(saved));
+            const imgEl = document.getElementById(`cat-img-${activeCategoryKey}`);
+            if (imgEl) imgEl.src = url;
+            closeCategoryImgModal();
+            showToast('تم تحديث صورة المجلد بنجاح!');
+        }
+
+        function handleCategoryImgUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 900;
+                    let w = img.width, h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    saveCategoryImgUrl(canvas.toDataURL('image/jpeg', 0.85));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function initCustomBackground() {
+            const savedBg = localStorage.getItem('eurotools_custom_bg');
+            if (savedBg) {
+                document.documentElement.style.setProperty('--custom-bg-url', `url('${savedBg}')`);
+            }
+        }
+
+        function openBgModal() {
+            if (!isAdminMode) return;
+            document.getElementById('bg-settings-modal').classList.remove('hidden');
+            document.getElementById('bg-settings-modal').classList.add('flex');
+        }
+
+        function closeBgModal() {
+            document.getElementById('bg-settings-modal').classList.add('hidden');
+            document.getElementById('bg-settings-modal').classList.remove('flex');
+        }
+
+        function applyCustomBg(url) {
+            if (!url) return;
+            document.documentElement.style.setProperty('--custom-bg-url', `url('${url}')`);
+            localStorage.setItem('eurotools_custom_bg', url);
+            closeBgModal();
+            showToast('تم تحديث صورة الخلفية 3D!');
+        }
+
+        function handleBgFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) { applyCustomBg(e.target.result); };
+            reader.readAsDataURL(file);
+        }
+
+        // =====================================================================
+        // سلة المشتريات وإرسال الطلب إلى واتساب 70640190
+        // =====================================================================
+        function addToCart(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            const existing = cart.find(item => item.id === id);
+            if (existing) existing.qty += 1;
+            else cart.push({ ...p, qty: 1 });
+
+            localStorage.setItem('eurotools_v4_cart', JSON.stringify(cart));
+            updateCartUI();
+            showToast(`تمت إضافة "${p.name}" إلى السلة`);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            localStorage.setItem('eurotools_v4_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((s, i) => s + i.qty, 0);
+            document.getElementById('cart-badge').textContent = count;
+
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center py-14 text-ink-muted text-sm font-bold">سلة الطلبات فارغة حالياً</div>`;
+                totalEl.textContent = '$0.00';
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map(item => {
+                const sub = (item.price || 0) * item.qty;
+                total += sub;
+                return `
+                    <div class="bg-white p-4 rounded-2xl border border-borderSoft flex items-center justify-between gap-3 shadow-xs">
+                        <div>
+                            <h4 class="font-extrabold text-sm text-ink">${item.name}</h4>
+                            <div class="text-xs text-steelBlue font-bold mt-1">
+                                ${item.price ? `$${Number(item.price).toFixed(2)} × ${item.qty}` : `الكمية: ${item.qty}`}
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-xs font-extrabold text-red-500 hover:bg-red-50 px-3 py-1.5 rounded-xl transition-all">حذف</button>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = `$${total.toFixed(2)}`;
+        }
+
+        function toggleCartDrawer() {
+            document.getElementById('cart-drawer').classList.toggle('hidden');
+        }
+
+        function checkoutViaWhatsApp() {
+            if (cart.length === 0) {
+                showToast('يرجى إضافة منتجات أولاً');
+                return;
+            }
+            let msg = `مرحباً *يورو تولز - المعرض الأوروبي (EUROTOOLS)*، أرغب بطلب الأصناف التالية:\n\n`;
+            let total = 0;
+            cart.forEach((item, i) => {
+                msg += `${i + 1}. ${item.name} (الكمية: ${item.qty})\n`;
+                if (item.price) total += item.price * item.qty;
+            });
+            if (total > 0) msg += `\n*المجموع التقديري:* $${total.toFixed(2)}`;
+            window.open(`https://wa.me/96170640190?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            box.classList.remove('hidden');
+            setTimeout(() => box.classList.add('hidden'), 3200);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initCustomBackground();
+            initCategoryImages();
+            initAdminState();
+            renderProducts();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
+```
