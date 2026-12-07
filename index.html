@@ -1435,6 +1435,60 @@ if(target && target._fbId){ dbRef.child(target._fbId).remove(); } else { product
             renderProducts();
             updateCartUI();
         });
+
+        // ===== FIX: صور المجلدات تصير تتزامن عبر Firebase =====
+var catRef = firebase.database().ref('eurotools_categories');
+function compressCatImage(file, cb){
+  var reader = new FileReader();
+  reader.onload = function(e){
+    var img = new Image();
+    img.onload = function(){
+      var c = document.createElement('canvas');
+      var max = 800;
+      var w = img.width, h = img.height;
+      if(w > max){ h = h * max / w; w = max; }
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      cb(c.toDataURL('image/jpeg', 0.7));
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+catRef.on('value', function(snap){
+  var val = snap.val(); if(!val) return;
+  Object.keys(val).forEach(function(k){
+    var el = document.getElementById('cat-img-' + k);
+    if(el && val[k]) el.src = val[k];
+    try{ localStorage.setItem('eurotools_cat_img_' + k, val[k]); }catch(e){}
+  });
+});
+// نستبدل وظيفة الحفظ القديمة
+window.saveCategoryImgUrl = function(url){
+  if(!url) return;
+  if(window._currentCatKey) catRef.child(window._currentCatKey).set(url);
+  var el = document.getElementById('cat-img-' + window._currentCatKey);
+  if(el) el.src = url;
+  if(typeof closeCategoryImgModal === 'function') closeCategoryImgModal();
+  if(typeof showToast === 'function') showToast('تم حفظ صورة المجلد على كل الأجهزة ✅');
+};
+// نحفظ اسم المجلد الحالي وقت فتح المودال
+var _oldOpenCat = window.openCategoryImgModal;
+window.openCategoryImgModal = function(key, title){
+  window._currentCatKey = key;
+  if(_oldOpenCat) return _oldOpenCat(key, title);
+};
+// نعترض رفع الملف ونضغطو ونرفعو على Firebase
+window.handleCategoryImgUpload = function(e){
+  var file = e.target.files && e.target.files[0]; if(!file) return;
+  compressCatImage(file, function(dataUrl){
+    if(window._currentCatKey) catRef.child(window._currentCatKey).set(dataUrl);
+    var el = document.getElementById('cat-img-' + window._currentCatKey);
+    if(el) el.src = dataUrl;
+    if(typeof closeCategoryImgModal === 'function') closeCategoryImgModal();
+    if(typeof showToast === 'function') showToast('تم حفظ صورة المجلد على كل الأجهزة ✅');
+  });
+};
     </script>
 </body>
 </html>
